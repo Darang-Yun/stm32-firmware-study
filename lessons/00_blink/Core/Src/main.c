@@ -43,7 +43,7 @@
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
-
+uint8_t press_count = 250;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -107,6 +107,7 @@ int main(void)
        if(prev == GPIO_PIN_SET && now == GPIO_PIN_RESET && HAL_GetTick() - last_press >= 50)
        {
          last_press=HAL_GetTick();
+         press_count++;
          if(blink_ms == 500)
          {
            blink_ms=100;
