@@ -94,7 +94,11 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  for(int k = 0; k<10 ; k++)
+  {
+    HAL_GPIO_TogglePin(LD2_GPIO_Port,LD2_Pin);
+    for(volatile uint32_t i = 0; i<2000000; i++);
+  }
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -120,6 +124,7 @@ int main(void)
          }
        }
        prev=now;
+
        if(HAL_GetTick()-last_toggle>=blink_ms)
        {
          HAL_GPIO_TogglePin(LD2_GPIO_Port,LD2_Pin);
