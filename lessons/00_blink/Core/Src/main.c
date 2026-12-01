@@ -73,6 +73,7 @@ int main(void)
   uint32_t last_toggle = 0;
   uint32_t last_press = 0;
   GPIO_PinState prev = GPIO_PIN_SET;
+  volatile uint32_t *odr = (volatile uint32_t *)0x40020014;
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -127,7 +128,7 @@ int main(void)
 
        if(HAL_GetTick()-last_toggle>=blink_ms)
        {
-         HAL_GPIO_TogglePin(LD2_GPIO_Port,LD2_Pin);
+         *odr ^= (1 << 5);
          last_toggle = HAL_GetTick();
        }
 
