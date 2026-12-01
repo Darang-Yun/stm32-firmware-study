@@ -44,6 +44,8 @@ UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
 uint8_t press_count = 250;
+uint32_t value = 10;
+uint32_t *ptr = &value;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -84,7 +86,6 @@ int main(void)
 
   /* Configure the system clock */
   SystemClock_Config();
-
   /* USER CODE BEGIN SysInit */
 
   /* USER CODE END SysInit */
@@ -108,6 +109,7 @@ int main(void)
        {
          last_press=HAL_GetTick();
          press_count++;
+         *ptr=*ptr+1;
          if(blink_ms == 500)
          {
            blink_ms=100;
@@ -118,7 +120,7 @@ int main(void)
          }
        }
        prev=now;
-
+       if(HAL_GetTick()-last_toggle>=blink_ms)
        {
          HAL_GPIO_TogglePin(LD2_GPIO_Port,LD2_Pin);
          last_toggle = HAL_GetTick();
